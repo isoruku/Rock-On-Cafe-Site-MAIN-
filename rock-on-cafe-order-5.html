@@ -395,6 +395,12 @@ const MENU = [
     s("Egg Thukpa",160),
     s("Paneer Thukpa",160),
   ]},
+  {cat:"Korean Noodles", items:[
+    s("Spicy Veg Korean Ramen",149),
+    s("Spicy Kimchi Korean Ramen",169),
+    s("Spicy Creamy Korean Ramen",189),
+    s("Creamy Carbonara Korean Noodles",209),
+  ]},
   {cat:"Snacks", items:[
     v("Momos",70,100),
     v("Fried Momos",90,140),
@@ -414,6 +420,12 @@ const MENU = [
   {cat:"Soup", items:[
     s("Veg Manchow Soup",80),
     s("Hot And Sour Soup",90),
+  ]},
+  {cat:"Burgers", items:[
+    s("Veg Burger",90),
+    s("Paneer Burger",100),
+    s("Cheese Burger",100),
+    s("Double Cheese Burger",120),
   ]},
   {cat:"Indian", items:[
     s("Tawa Roti",20),
@@ -502,6 +514,19 @@ function v(name, half, full){ return {name, prices:[{label:"Half", price:half},{
 
 // ---------- CATEGORY ICONS (glossy layered-shape SVG badges, gradient-free for reliability) ----------
 const ICONS = {
+  "Korean Noodles": `<svg viewBox="0 0 48 48">
+    <ellipse cx="24" cy="30" rx="17" ry="9" fill="#e0502a"/>
+    <ellipse cx="21" cy="27" rx="10" ry="5" fill="#ff8a5c" opacity=".55"/>
+    <path d="M8 28 Q24 40 40 28 L38 32 Q24 42 10 32 Z" fill="#a8341a"/>
+    <path d="M13 25q4-5 8 0t8 0t6 0" stroke="#fff4de" stroke-width="2" fill="none" opacity=".75"/>
+    <rect x="29" y="6" width="2.4" height="18" rx="1.2" fill="#eecb75" transform="rotate(16 29 6)"/>
+    <rect x="33" y="6" width="2.4" height="18" rx="1.2" fill="#eecb75" transform="rotate(6 33 6)"/></svg>`,
+  "Burgers": `<svg viewBox="0 0 48 48">
+    <path d="M8 22c0-8 7-13 16-13s16 5 16 13z" fill="#e0a248"/>
+    <ellipse cx="18" cy="15" rx="5" ry="2.2" fill="#ffe9b8" opacity=".6"/>
+    <rect x="7" y="24" width="34" height="4" rx="2" fill="#5ec26a"/>
+    <rect x="9" y="29" width="30" height="5" rx="2.5" fill="#7a3a1c"/>
+    <path d="M8 36h32v1a5 5 0 01-5 5H13a5 5 0 01-5-5z" fill="#e0a248"/></svg>`,
   "Chinese": `<svg viewBox="0 0 48 48">
     <ellipse cx="24" cy="30" rx="17" ry="9" fill="#ff9d33"/>
     <ellipse cx="21" cy="27" rx="10" ry="5" fill="#ffc26b" opacity=".55"/>
