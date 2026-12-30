@@ -760,22 +760,37 @@ function saveOrderToBridge(order){
 }
 const WHATSAPP_NUMBER = "917505153933";
 
-orderBtn.onclick = () => {
+const tableError = document.getElementById('tableError');
+tableInput.addEventListener('input', () => {
+  tableInput.classList.remove('invalid');
+  tableError.style.display = 'none';
+});
+
+orderBtn.onclick = async () => {
   const items = cartArray();
   if(items.length===0) return;
+
+  // table number (or Takeaway + name) is required
   const who = tableInput.value.trim();
+  if(!/[a-z0-9]/i.test(who)){
+    tableInput.classList.add('invalid');
+    tableError.style.display = 'block';
+    tableInput.focus();
+    return;
+  }
+
+  orderBtn.disabled = true; // stop double taps while saving
+
+  // open the WhatsApp tab right now, inside the tap, so the browser doesn't block it;
+  // the message link is filled in once the order is saved
+  const waTab = window.open('', '_blank');
+
   const billNo = genBillNo();
   const total = items.reduce((a,i)=>a+i.qty*i.price,0);
 
-  saveOrderToBridge({
-    billNo, who: who || '—',
-    items: items.map(i => ({name:i.name, variant:i.variant, qty:i.qty, price:i.price})),
-    total, time: Date.now(), status: 'new'
-  });
-
   let msg = `New order — Rock On Café\n`;
   msg += `Bill No: ${billNo}\n`;
-  if(who) msg += `From: ${who}\n`;
+  msg += `Table / Name: ${who}\n`;
   msg += `\n`;
   items.forEach(i => {
     msg += `• ${i.name}${i.variant? ' ('+i.variant+')':''} x${i.qty} — ₹${i.qty*i.price}\n`;
@@ -783,15 +798,25 @@ orderBtn.onclick = () => {
   msg += `\nTotal: ₹${total}`;
   const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
 
+  // save to the dashboard first and wait for it (max 4 seconds so a slow network never blocks the order)
+  const saved = await Promise.race([
+    saveOrderToBridge({
+      billNo, who,
+      items: items.map(i => ({name:i.name, variant:i.variant, qty:i.qty, price:i.price})),
+      total, time: Date.now(), status: 'new'
+    }),
+    new Promise(resolve => setTimeout(() => resolve(false), 4000))
+  ]);
+
   billBadge.innerHTML = `Bill No. <b>${billNo}</b><br>Sent to the counter on WhatsApp`;
   billBadge.style.display = 'block';
   billBadge.classList.remove('show'); void billBadge.offsetWidth; billBadge.classList.add('show');
-  showToast(`Order placed — ${billNo}`);
+  showToast(saved ? `Order placed — ${billNo}` : 'Order sent on WhatsApp. Network is slow, please also tell the staff.');
 
   cart = {};
   updateCartUI();
 
-  window.open(url, '_blank');
+  if(waTab) waTab.location.href = url; else window.location.href = url;
 };
 
 // Background orbs stay fixed in place (no scroll-linked JS) — the blur + fixed
