@@ -350,7 +350,9 @@
   <div class="drawer-list" id="drawerList"></div>
   <div class="drawer-foot">
     <div class="total-row"><span>Total</span><b id="totalAmt">₹0</b></div>
-    <input class="name-input" id="tableInput" placeholder="Table no. / your name (optional)">
+    <input class="name-input" id="tableInput" maxlength="40" autocomplete="off" placeholder="Table no. (required)">
+    <div class="field-error" id="tableError">Please enter your table number</div>
+    <div class="field-hint">For parcel, write Takeaway + your name</div>
     <button class="order-btn" id="orderBtn" disabled>Send order on WhatsApp</button>
     <div class="bill-badge" id="billBadge"></div>
   </div>
