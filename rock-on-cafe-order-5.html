@@ -754,10 +754,10 @@ document.getElementById('closeDrawer').onclick = closeDrawer;
 function saveOrderToBridge(order){
   try{
     const { db, collection, addDoc } = window.__fb;
-    addDoc(collection(db, 'orders'), order).catch(err => console.error('Order sync failed:', err));
-  }catch(e){ console.error('Firebase not ready:', e); }
+    return addDoc(collection(db, 'orders'), order).then(() => true)
+      .catch(err => { console.error('Order sync failed:', err); return false; });
+  }catch(e){ console.error('Firebase not ready:', e); return Promise.resolve(false); }
 }
-
 const WHATSAPP_NUMBER = "917505153933";
 
 orderBtn.onclick = () => {
